@@ -32,7 +32,10 @@ def test_message_with_known_demo_booking_is_accepted() -> None:
 def test_safety_concern_is_flagged_for_human_review_without_a_reply() -> None:
     response = client.post(
         "/v1/messages",
-        json={"booking_id": "DEMO-1001", "message": "I feel unsafe in this apartment."},
+        json={
+            "booking_id": "DEMO-1001",
+            "message": "Locked out!! Gate remote doesn't work and it doesn't feel safe here.",
+        },
     )
 
     assert response.status_code == 202
@@ -41,7 +44,7 @@ def test_safety_concern_is_flagged_for_human_review_without_a_reply() -> None:
         "status": "received",
         "triage_category": "safety_concern",
         "requires_human_review": True,
-        "reason": "Possible safety concern detected.",
+        "reason": "A safety concern from the guest's message needs human review.",
     }
 
 

@@ -52,3 +52,23 @@ triage category, human-review flag, and reason.
 ```powershell
 python -m pytest
 ```
+
+### Dataset evaluation
+
+`data/guest_messages.csv` contains the 50-message sample with only the message
+ID, message body, language, expected triage label, human-review expectation,
+and a short reason. Labels follow the sample review: explicit safety concerns
+are `safety_concern`, uncertain or credential-related messages are `unclear`,
+and the rest are `routine_candidate`. The dataset evaluation runs
+`classify_message()` against every row and checks both the category and
+human-review flag:
+
+```powershell
+python -m pytest tests/test_dataset.py
+```
+
+These are rule-based labels for a small sample, not a comprehensive safety
+benchmark. Phrase matching can miss new wording, and multilingual coverage is
+limited to the specific phrases implemented from this dataset; it is not
+general language understanding. A `routine_candidate` result is not permission
+to disclose access credentials or make booking changes automatically.
